@@ -451,7 +451,7 @@ msrv:
         fi
     done
     echo "==> the number is stated where a user reads it, and still agrees"
-    for f in README.md SUPPORT.md CLAUDE.md crates/tf_tree/src/lib.rs \
+    for f in README.md SUPPORT.md AGENTS.md crates/tf_tree/src/lib.rs \
              crates/tf_tree/README.md crates/tf_tree_core/README.md \
              crates/tf_tree_math/README.md crates/tf_tree_arena/README.md \
              crates/tf_tree_ipc/README.md; do
