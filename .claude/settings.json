@@ -11,6 +11,11 @@
       "Bash(cargo deny check *)",
       "Bash(cargo tree *)",
       "Bash(just lint)",
+      "Bash(just audit)",
+      "Bash(just artifact-versions)",
+      "Bash(just stable-tier-check)",
+      "Bash(just doc)",
+      "Bash(just book)",
       "Bash(just shm-check)",
       "Bash(just test)",
       "Bash(just loom)",
@@ -29,23 +34,61 @@
       "Bash(just tf2-check)",
       "Bash(just versions)",
       "Bash(just --list)",
+      "Bash(just --summary)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh run view*)",
       "Bash(lscpu*)"
     ],
     "deny": [
       "Read(./target/**)",
       "Read(./crates/*/target/**)",
       "Read(./**/.venv/**)",
-      "Read(./docs/changelog/**)"
+      "Read(./docs/changelog/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Write(./.env)",
+      "Write(./.env.*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf /*)"
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // \"\"'); case \"$f\" in Cargo.lock|*/Cargo.lock|uv.lock|*/uv.lock|.env.example|*/.env.example) case \"$f\" in .env.example|*/.env.example) exit 0;; esac; echo \"Blocked direct edit to lockfile: $f (use cargo update or uv lock instead)\" >&2; exit 2;; .env|*/.env|.env.*|*/.env.*) echo \"Blocked edit to secret file: $f\" >&2; exit 2;; esac; exit 0"
+          }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r .tool_input.file_path); case \"$f\" in *.rs) rustfmt --edition 2021 \"$f\" 2>&1 | head -5;; esac; exit 0"
+            "command": "f=$(jq -r '.tool_input.file_path // \"\"'); case \"$f\" in *.rs) rustfmt --edition 2021 \"$f\" 2>&1 | head -5;; *.py) command -v ruff >/dev/null && ruff format --quiet \"$f\" 2>&1 | head -5;; esac; exit 0"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'if git status --porcelain | grep -qE \"(\\.rs|Cargo\\.toml)$\"; then cargo fmt --all -- --check; fi'"
           }
         ]
       }

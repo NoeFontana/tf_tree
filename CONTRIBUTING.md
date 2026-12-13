@@ -1,6 +1,6 @@
 # Contributing
 
-Agents also read [`CLAUDE.md`](./CLAUDE.md); the crate tree is in
+Agents also read [`AGENTS.md`](./AGENTS.md); the crate tree is in
 [`README.md`](./README.md#workspace).
 
 `docs/PROJECT.md` and `docs/PHASE1.md` are the contract; read them in that order
