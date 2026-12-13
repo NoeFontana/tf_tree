@@ -44,7 +44,11 @@ pub fn sibling_binary(name: &str) -> Result<std::path::PathBuf> {
     let dir = exe
         .parent()
         .ok_or_else(|| anyhow!("current exe has no parent directory"))?;
-    for candidate in [dir.join(name), dir.join("..").join(name)] {
+    // Cargo places binaries in `<target>/<profile>/`, while integration tests live
+    // in `<target>/<profile>/deps/` (older Cargo) or
+    // `<target>/<profile>/build/<pkg>/<hash>/out/` (Cargo 1.100+).
+    for ancestor in dir.ancestors().take(5) {
+        let candidate = ancestor.join(name);
         if candidate.is_file() {
             return Ok(candidate);
         }
