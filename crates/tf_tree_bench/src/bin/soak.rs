@@ -231,8 +231,8 @@ fn run_soak(built: &Built, args: &Args, n_writers: usize, intervals: usize) -> V
         let tree = &built.tree;
 
         // writers
-        for i in 0..n_writers {
-            let p = built.publishers[i].clone();
+        for (i, publisher) in built.publishers.iter().take(n_writers).enumerate() {
+            let p = publisher.clone();
             let is_probe = i == 0;
             scope.spawn(move || {
                 let (Ok(parent), Ok(child)) = (tree.frame(&p.parent), tree.frame(&p.child)) else {
