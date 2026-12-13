@@ -1,0 +1,6 @@
+* @NoeFontana
+/.github/ @NoeFontana
+/Cargo.toml @NoeFontana
+/Cargo.lock @NoeFontana
+/deny.toml @NoeFontana
+/pyproject.toml @NoeFontana
