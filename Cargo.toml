@@ -97,6 +97,10 @@ strip = "debuginfo"
 
 [profile.dev]
 opt-level = 0
+debug = "line-tables-only"
+
+[profile.dev.build-override]
+opt-level = 0
 
 [profile.bench]
 lto = "thin"
